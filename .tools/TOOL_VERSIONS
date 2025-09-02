@@ -1,0 +1,3 @@
+golangci-lint: github-releases://golangci/golangci-lint@2.1.6
+gotestsum: go://gotest.tools/gotestsum@1.12.0
+git-cliff: github-releases://orhun/git-cliff@2.6.1

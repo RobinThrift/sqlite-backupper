@@ -1,0 +1,12 @@
+.gitignore
+.github
+
+.golangcci.yml
+
+.bin
+.tools
+build
+
+*_test.go
+CHANGELOG
+README.md

@@ -1,0 +1,73 @@
+name: Test and Lint
+
+on:
+  push:
+    branches: [ main ]
+
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+
+jobs:
+  Lint:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-go@v5
+      with:
+        go-version: "stable"
+        cache-dependency-path: |
+          go.sum
+
+    - uses: RobinThrift/action-setup-just@v1
+
+    - name: "Lint Go"
+      env:
+        GO_LINT_REPORTER: "--output.junit-xml.path=lint.junit.xml --output.junit-xml.extended"
+      run: |
+        just lint
+
+    - name: Publish Lint Results
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      if: always()
+      with:
+        check_name: "Lint Results"
+        files: |
+          *.junit.xml
+
+  # Test:
+  #   runs-on: ubuntu-latest
+  #
+  #   steps:
+  #   - uses: actions/checkout@v4
+  #
+  #   - uses: actions/setup-go@v5
+  #     with:
+  #       go-version: "stable"
+  #       cache-dependency-path: |
+  #         go.sum
+  #
+  #   - uses: RobinThrift/action-setup-just@v1
+  #
+  #   - name: "Test"
+  #     env:
+  #       GO_TEST_REPORTER: "github-actions"
+  #       EXPORT_REPORT: "true"
+  #     run: |
+  #       just test
+  #
+  #   - name: Publish Test Results
+  #     uses: EnricoMi/publish-unit-test-result-action@v2
+  #     if: always()
+  #     with:
+  #       check_name: "Test Results"
+  #       files: |
+  #         *.junit.xml
+  #
+  #
