@@ -13,7 +13,12 @@ jobs:
   Build-OCI-Image:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      packages: write
+
     timeout-minutes: 120
+
     steps:
     - uses: actions/checkout@v4
       with:
